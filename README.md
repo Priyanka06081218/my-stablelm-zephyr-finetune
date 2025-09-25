@@ -1,4 +1,4 @@
-license: apache-2.0
+icense: apache-2.0
 base_model: stabilityai/stablelm-zephyr-3b
 tags:
 
@@ -56,6 +56,7 @@ input_ids = tokenizer.apply_chat_template(messages, return_tensors="pt").to("cud
 
 outputs = model.generate(input_ids, max_new_tokens=256)
 print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+
 
 
 
