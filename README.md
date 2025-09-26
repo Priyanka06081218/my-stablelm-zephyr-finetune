@@ -1,4 +1,22 @@
-icense: apache-2.0
+---
+license: apache-2.0
+language:
+- en
+metrics:
+- accuracy
+base_model:
+- stabilityai/stablelm-zephyr-3b
+pipeline_tag: text-generation
+library_name: transformers
+tags:
+- text-generation
+- fine-tuning
+- qlora
+- stablelm
+- instruct
+- Pytorch
+---
+license: apache-2.0
 base_model: stabilityai/stablelm-zephyr-3b
 tags:
 
@@ -37,6 +55,38 @@ Sequence Length: 2048
 
 Optimizer: paged_adamw_32bit
 
+Training Hyperparameters
+The following hyperparameters were used during training:
+
+learning_rate: 2e-05
+
+train_batch_size: 1
+
+eval_batch_size: 1
+
+seed: 42
+
+gradient_accumulation_steps: 2
+
+total_train_batch_size: 2
+
+optimizer: Use OptimizerNames.PAGED_ADAMW_8BIT with betas=(0.9,0.999) and epsilon=1e-08 and optimizer_args=No additional optimizer arguments
+
+lr_scheduler_type: cosine
+
+lr_scheduler_warmup_steps: 2
+
+training_steps: 25
+
+Evaluation Results
+The training job completed with the following metrics:
+
+Training Loss: 1.4527
+
+Training Runtime: 940.66 seconds
+
+Training Samples per Second: 0.409
+
 How to Use
 You can use this model with the transformers library for text generation. Make sure you have the necessary libraries installed and a GPU available.
 
@@ -56,6 +106,8 @@ input_ids = tokenizer.apply_chat_template(messages, return_tensors="pt").to("cud
 
 outputs = model.generate(input_ids, max_new_tokens=256)
 print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+
+
 
 
 
